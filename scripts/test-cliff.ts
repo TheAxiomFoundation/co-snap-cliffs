@@ -9,7 +9,7 @@
  */
 import { runCliffSweep } from "../src/lib/cliffs";
 import { LEVERS } from "../src/lib/parameters";
-import { DEFAULT_PROGRAM, PROGRAM_SLUGS, type ProgramSlug } from "../src/lib/programs/registry";
+import { DEFAULT_PROGRAM, PROGRAMS, type ProgramSlug } from "../src/lib/programs/registry";
 
 const BASE_HH = {
   household_size: 1,
@@ -31,7 +31,7 @@ function printPoints(result: Awaited<ReturnType<typeof runCliffSweep>>): void {
 }
 
 async function main(): Promise<void> {
-  for (const program of PROGRAM_SLUGS) {
+  for (const program of Object.keys(PROGRAMS) as ProgramSlug[]) {
     console.log(`→ ${program} baseline sweep, single adult age 30, $500 shelter`);
     const result = await runCliffSweep({
       program,

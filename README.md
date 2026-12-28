@@ -1,8 +1,10 @@
 # co-snap-cliffs
 
-Interactive Colorado SNAP cliff explorer. Users adjust SNAP policy parameters
+Interactive SNAP cliff explorer for New York. Users adjust SNAP policy parameters
 (income limits, max allotment, deductions, BBCE) and see how cliffs shift in
-the benefit-vs-earnings curve.
+the benefit-vs-earnings curve. Colorado's program stays in the repository and in
+the engine service; the page's State menu does not offer it (`PROGRAM_SLUGS` in
+`src/lib/programs/registry.ts`).
 
 Runs entirely on Axiom infrastructure — no PolicyEngine calls:
 
