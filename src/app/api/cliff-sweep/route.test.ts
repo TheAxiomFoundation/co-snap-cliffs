@@ -42,6 +42,14 @@ describe("POST /api/cliff-sweep", () => {
     expect(runCliffSweep).not.toHaveBeenCalled();
   });
 
+  // A page opened before Colorado left the State menu can still ask for it.
+  it("answers a page that still has Colorado selected", async () => {
+    runCliffSweep.mockResolvedValue({ points: [], summary: {}, ms: 1 });
+    const r = await post({ program: "co-snap" });
+    expect(r.status).toBe(200);
+    expect(runCliffSweep.mock.calls[0][0].program).toBe("co-snap");
+  });
+
   it("passes the reform through as overrides", async () => {
     runCliffSweep.mockResolvedValue({ points: [], summary: {}, ms: 1 });
     const r = await post({ program: "ny-snap", parameter_multipliers: { max_allotment_scale: 1.5 } });

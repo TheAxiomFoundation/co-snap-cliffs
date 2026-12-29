@@ -31,7 +31,9 @@ export type ProgramSlug = "co-snap" | "ny-snap";
 export type StateRepo = "rules-us-co" | "rules-us-ny";
 export type NyRegion = "nyc" | "nassau_suffolk" | "rest_of_state";
 
-export const PROGRAM_SLUGS: ProgramSlug[] = ["ny-snap", "co-snap"];
+/** The programs that the page's State menu offers. PROGRAMS below also holds
+ *  Colorado's, which the engine service and its tests still run. */
+export const PROGRAM_SLUGS: ProgramSlug[] = ["ny-snap"];
 export const DEFAULT_PROGRAM: ProgramSlug = "ny-snap";
 
 /** Friendly facts the UI cares about. State-agnostic except `region`,
