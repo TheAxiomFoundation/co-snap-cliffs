@@ -8,15 +8,14 @@
     "engine:test": "tsx scripts/test-engine.ts",
     "cliff:test": "tsx scripts/test-cliff.ts",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:engine": "uv run pytest"
   },
   "dependencies": {
-    "next": "^15.5.31",
+    "next": "16.5.3",
     "posthog-js": "^1.407.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
