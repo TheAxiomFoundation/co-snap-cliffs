@@ -312,7 +312,12 @@ export default function Page() {
               className="block h-auto w-full"
             />
           </a>
-          <Link href="/" className="flex min-w-0 items-center self-stretch border-l border-rule pl-3 no-underline">
+          {/* No prefetch: axiom.org answers Next's prefetch requests for this page with a 404. */}
+          <Link
+            href="/"
+            prefetch={false}
+            className="flex min-w-0 items-center self-stretch border-l border-rule pl-3 no-underline"
+          >
             <h1 className="font-serif text-[16px] font-normal leading-tight text-ink">
               Benefits&nbsp;cliff&nbsp;explorer
             </h1>
